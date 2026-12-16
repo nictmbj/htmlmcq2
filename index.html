@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>NIELIT O Level IT - MCQ Assessment (100 Questions)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@5.0.8/index.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+    color: #333;
+  }
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    overflow: hidden;
+  }
+  header {
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    color: #fff;
+    padding: 30px;
+    text-align: center;
+  }
+  header h1 { font-size: 26px; margin-bottom: 8px; }
+  header p { opacity: 0.9; font-size: 14px; }
+  .student-form {
+    padding: 25px 30px;
+    background: #f8f9ff;
+    border-bottom: 1px solid #e0e0e0;
+  }
+  .student-form h2 { color: #1e3c72; margin-bottom: 15px; font-size: 18px; }
+  .form-row { display: flex; gap: 15px; flex-wrap: wrap; }
+  .form-group { flex: 1; min-width: 200px; }
+  .form-group label { display: block; margin-bottom: 6px; font-weight: 500; font-size: 14px; color: #555; }
+  .form-group input {
+    width: 100%;
+    padding: 10px 14px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    transition: border-color 0.2s;
+  }
+  .form-group input:focus { outline: none; border-color: #667eea; }
+  .progress-bar {
+    background: #e0e0e0;
+    height: 8px;
+    border-radius: 4px;
+    margin: 15px 30px 0;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    width: 0%;
+    transition: width 0.3s;
+  }
+  .progress-text {
+    text-align: center;
+    font-size: 13px;
+    color: #666;
+    padding: 8px;
+  }
+  .questions-container { padding: 20px 30px; }
+  .topic-section {
+    margin-bottom: 30px;
+    background: #f8f9ff;
+    border-radius: 12px;
+    padding: 20px;
+    border-left: 4px solid #667eea;
+  }
+  .topic-title {
+    color: #1e3c72;
+    font-size: 18px;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e0e0e0;
+  }
+  .question {
+    background: #fff;
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    border: 1px solid #eee;
+  }
+  .question.answered { border-left: 4px solid #28a745; background: #f0fff4; }
+  .q-number {
+    display: inline-block;
+    background: #667eea;
+    color: #fff;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-right: 8px;
+  }
+  .q-text { font-weight: 500; margin-bottom: 12px; font-size: 15px; color: #222; }
+  .options { display: flex; flex-direction: column; gap: 8px; }
+  .option {
+    display: flex;
+    align-items: center;
+    padding: 10px 14px;
+    background: #f8f9ff;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 14px;
+  }
+  .option:hover { background: #eef0ff; border-color: #667eea; }
+  .option input { margin-right: 10px; cursor: pointer; }
+  .option.selected { background: #e0e7ff; border-color: #667eea; font-weight: 500; }
+  .submit-section {
+    padding: 25px 30px;
+    text-align: center;
+    background: #f8f9ff;
+    border-top: 1px solid #e0e0e0;
+  }
+  .btn-submit {
+    background: linear-gradient(135deg, #25D366, #128C7E);
+    color: #fff;
+    border: none;
+    padding: 14px 40px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 30px;
+    cursor: pointer;
+    font-family: inherit;
+    box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+    transition: transform 0.2s;
+  }
+  .btn-submit:hover { transform: translateY(-2px); }
+  .btn-submit:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.7);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-overlay.active { display: flex; }
+  .modal {
+    background: #fff;
+    border-radius: 16px;
+    max-width: 600px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 30px;
+  }
+  .modal h2 { color: #1e3c72; margin-bottom: 15px; }
+  .score-display {
+    text-align: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: #fff;
+    border-radius: 12px;
+    margin-bottom: 20px;
+  }
+  .score-display .score { font-size: 42px; font-weight: 700; }
+  .score-display .label { font-size: 14px; opacity: 0.9; }
+  .summary-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
+  .stat-box {
+    background: #f8f9ff;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+  }
+  .stat-box .num { font-size: 24px; font-weight: 700; color: #1e3c72; }
+  .stat-box .lbl { font-size: 12px; color: #666; }
+  .btn-whatsapp {
+    background: #25D366;
+    color: #fff;
+    border: none;
+    padding: 14px 30px;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 30px;
+    cursor: pointer;
+    font-family: inherit;
+    width: 100%;
+    margin-top: 10px;
+  }
+  .btn-close {
+    background: #6c757d;
+    color: #fff;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 20px;
+    cursor: pointer;
+    margin-top: 10px;
+    font-family: inherit;
+  }
+  .error-msg { color: #dc3545; font-size: 13px; margin-top: 10px; display: none; }
+  @media (max-width: 600px) {
+    header h1 { font-size: 20px; }
+    .questions-container, .student-form, .submit-section { padding: 15px; }
+    .summary-stats { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>📚 O Level (IT) - MCQ Assessment</h1>
+    <h2>NICT, Baripada</h2><p>  100 Questions | CSS, W3.CSS, JavaScript, AngularJS & Photo Editor</p>
+  </header>
+
+  <div class="student-form">
+    <h2>👤 Student Details</h2>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Full Name *</label>
+        <input type="text" id="studentName" placeholder="Enter your full name" required />
+      </div>
+      <div class="form-group">
+        <label>Mobile Number *</label>
+        <input type="tel" id="studentMobile" placeholder="10-digit mobile number" maxlength="10" required />
+      </div>
+    </div>
+    <div class="error-msg" id="formError">Please fill in your name and valid 10-digit mobile number.</div>
+  </div>
+
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="progress-text" id="progressText">Answered: 0 / 100</div>
+
+  <div class="questions-container" id="questionsContainer"></div>
+
+  <div class="submit-section">
+    <button class="btn-submit" onclick="submitQuiz()">📤 Submit & Send Report via WhatsApp</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="resultModal">
+  <div class="modal">
+    <h2>📊 Assessment Summary Report</h2>
+    <div class="score-display">
+      <div class="label">Your Score</div>
+      <div class="score" id="finalScore">0/100</div>
+      <div class="label" id="percentage">0%</div>
+    </div>
+    <div class="summary-stats">
+      <div class="stat-box"><div class="num" id="correctCount">0</div><div class="lbl">Correct</div></div>
+      <div class="stat-box"><div class="num" id="wrongCount">0</div><div class="lbl">Wrong</div></div>
+      <div class="stat-box"><div class="num" id="unansweredCount">0</div><div class="lbl">Unanswered</div></div>
+    </div>
+    <div id="topicBreakdown" style="margin-bottom:15px; font-size:14px;"></div>
+    <button class="btn-whatsapp" onclick="sendWhatsApp()">📱 Send Report to WhatsApp (7978758965)</button>
+    <button class="btn-close" onclick="closeModal()">Close</button>
+  </div>
+</div>
+
+<script>
+const questions = [
+  // ===== CSS (Questions 1-40) =====
+  {q:"What does CSS stand for?", o:["Creative Style Sheets","Cascading Style Sheets","Colorful Style Sheets","Computer Style Sheets"], a:1, t:"CSS"},
+  {q:"Which HTML tag is used to define an internal style sheet?", o:["&lt;style&gt;","&lt;css&gt;","&lt;script&gt;","&lt;link&gt;"], a:0, t:"CSS"},
+  {q:"Which is the correct CSS syntax?", o:["body:color=black;","{body;color:black;}","body {color: black;}","{body:color=black;}"], a:2, t:"CSS"},
+  {q:"Which property changes the text color?", o:["text-color","font-color","color","fgcolor"], a:2, t:"CSS"},
+  {q:"Which property changes the background color?", o:["bgcolor","background-color","color-background","back-color"], a:1, t:"CSS"},
+  {q:"Which property changes the font family?", o:["font-style","font-family","text-font","font-name"], a:1, t:"CSS"},
+  {q:"Which is the correct way to select all &lt;p&gt; elements?", o:["p.all {}","p {}","#p {}",".p {}"], a:1, t:"CSS"},
+  {q:"Which selector selects elements with class 'intro'?", o:["#intro",".intro","intro","*intro"], a:1, t:"CSS"},
+  {q:"Which selector selects the element with id 'demo'?", o:[".demo","#demo","demo","*demo"], a:1, t:"CSS"},
+  {q:"Which selector selects ALL elements?", o:["#all",".all","*","all"], a:2, t:"CSS"},
+  {q:"Which is an attribute selector?", o:["[type='text']",".type","@type","#type"], a:0, t:"CSS"},
+  {q:"Which is a group selector?", o:["h1, h2, h3 {}","h1 h2 h3 {}","h1 + h2 {}","h1 > h2 {}"], a:0, t:"CSS"},
+  {q:"Which is a sub/descendant selector?", o:["div p {}","div, p {}","div + p {}","div ~ p {}"], a:0, t:"CSS"},
+  {q:"Which property sets the background image?", o:["bg-image","background-image","image-background","back-img"], a:1, t:"CSS"},
+  {q:"Which property sets the background repeat?", o:["background-repeat","bg-repeat","repeat-background","image-repeat"], a:0, t:"CSS"},
+  {q:"Which value prevents background image from repeating?", o:["no-repeat","none","false","single"], a:0, t:"CSS"},
+  {q:"Which property sets the margin on all four sides?", o:["padding","margin","border","spacing"], a:1, t:"CSS"},
+  {q:"Which property sets the padding?", o:["margin","padding","space","inner-margin"], a:1, t:"CSS"},
+  {q:"Box model includes which of the following?", o:["Content, Padding, Border, Margin","Header, Body, Footer","Width, Height, Depth","Color, Font, Size"], a:0, t:"CSS"},
+  {q:"Which property sets the border style?", o:["border","border-style","line-style","edge-style"], a:1, t:"CSS"},
+  {q:"Which is NOT a valid border style?", o:["solid","dashed","dotted","double","curved"], a:4, t:"CSS"},
+  {q:"Which property sets the border width?", o:["border-size","border-width","line-width","edge-width"], a:1, t:"CSS"},
+  {q:"Which property sets the border color?", o:["border-color","line-color","edge-color","border-style"], a:0, t:"CSS"},
+  {q:"Which property sets the border radius?", o:["border-radius","corner-radius","round-border","border-curve"], a:0, t:"CSS"},
+  {q:"Which property sets the list style type?", o:["list-type","list-style-type","list-style","bullet-type"], a:1, t:"CSS"},
+  {q:"Which value gives a disc bullet?", o:["circle","square","disc","dot"], a:2, t:"CSS"},
+  {q:"Which property removes list bullets?", o:["list-style: none","list-type: zero","bullet: off","list-remove: true"], a:0, t:"CSS"},
+  {q:"Which property sets the position of an element?", o:["placement","position","location","align"], a:1, t:"CSS"},
+  {q:"Which is NOT a valid position value?", o:["static","relative","absolute","fixed","floating"], a:4, t:"CSS"},
+  {q:"Which position value removes element from normal flow?", o:["static","relative","absolute","inherit"], a:2, t:"CSS"},
+  {q:"Which property sets the z-index?", o:["z-index","layer","depth","stack"], a:0, t:"CSS"},
+  {q:"Which property sets the display type?", o:["show","display","visible","render"], a:1, t:"CSS"},
+  {q:"Which property sets float?", o:["float","align","flow","drift"], a:0, t:"CSS"},
+  {q:"Which property clears float?", o:["clear","float-clear","unclear","no-float"], a:0, t:"CSS"},
+  {q:"Which CSS property sets table border collapse?", o:["border-collapse","table-collapse","merge-border","collapse"], a:0, t:"CSS"},
+  {q:"Which tag is used for a table row?", o:["&lt;td&gt;","&lt;tr&gt;","&lt;th&gt;","&lt;row&gt;"], a:1, t:"CSS"},
+  {q:"Which property sets the width of a table?", o:["table-width","width","size","length"], a:1, t:"CSS"},
+  {q:"Which pseudo-class is used for hover effect?", o:[":active",":hover",":focus",":visited"], a:1, t:"CSS"},
+  {q:"Which property is used to create image gallery layout?", o:["display: grid","gallery-layout","image-style","photo-mode"], a:0, t:"CSS"},
+  {q:"Which property is used for CSS menu design?", o:["display: flex","menu-type","nav-style","list-style"], a:0, t:"CSS"},
+
+  // ===== W3.CSS Framework (Questions 41-65) =====
+  {q:"W3.CSS is a CSS framework developed by?", o:["Google","W3Schools","Microsoft","Mozilla"], a:1, t:"W3.CSS"},
+  {q:"Which file is used to include W3.CSS?", o:["w3.css","w3style.css","framework.css","w3schools.css"], a:0, t:"W3.CSS"},
+  {q:"Which class is used for a container in W3.CSS?", o:["w3-container","w3-box","w3-wrap","w3-content"], a:0, t:"W3.CSS"},
+  {q:"Which class creates a panel in W3.CSS?", o:["w3-panel","w3-box","w3-card","w3-block"], a:0, t:"W3.CSS"},
+  {q:"Which class is used for red color in W3.CSS?", o:["w3-red","w3-color-red","w3-red-color","w3-bg-red"], a:0, t:"W3.CSS"},
+  {q:"Which class is used for blue color?", o:["w3-blue","w3-color-blue","w3-blue-color","w3-bg-blue"], a:0, t:"W3.CSS"},
+  {q:"Which class makes text large?", o:["w3-large","w3-big","w3-text-large","w3-font-large"], a:0, t:"W3.CSS"},
+  {q:"Which class makes text extra large?", o:["w3-xlarge","w3-xxlarge","w3-huge","w3-xl"], a:0, t:"W3.CSS"},
+  {q:"Which class is used for jumbo text?", o:["w3-jumbo","w3-mega","w3-giant","w3-huge"], a:0, t:"W3.CSS"},
+  {q:"Which class centers text?", o:["w3-center","w3-text-center","w3-align-center","w3-middle"], a:0, t:"W3.CSS"},
+  {q:"Which class aligns text to the left?", o:["w3-left","w3-left-align","w3-align-left","w3-text-left"], a:1, t:"W3.CSS"},
+  {q:"Which class is used for tables in W3.CSS?", o:["w3-table","w3-table-all","w3-bordered-table","w3-styled-table"], a:1, t:"W3.CSS"},
+  {q:"Which class adds borders to table?", o:["w3-border","w3-table-border","w3-bordered","w3-all-border"], a:0, t:"W3.CSS"},
+  {q:"Which class makes a striped table?", o:["w3-striped","w3-table-striped","w3-stripe","w3-rows"], a:0, t:"W3.CSS"},
+  {q:"Which class is used for lists?", o:["w3-ul","w3-list","w3-ul-list","w3-ol"], a:0, t:"W3.CSS"},
+  {q:"Which class creates a hoverable list?", o:["w3-hoverable","w3-list-hover","w3-hover-list","w3-clickable"], a:0, t:"W3.CSS"},
+  {q:"Which class is used for responsive images?", o:["w3-image","w3-responsive","w3-img-responsive","w3-fluid-img"], a:0, t:"W3.CSS"},
+  {q:"Which class makes image circular?", o:["w3-circle","w3-round","w3-round-img","w3-circular"], a:0, t:"W3.CSS"},
+  {q:"Which class creates a card effect?", o:["w3-card","w3-card-4","w3-box-shadow","w3-shadow"], a:1, t:"W3.CSS"},
+  {q:"Which class is used for grid system?", o:["w3-row","w3-row-padding","w3-col","All of the above"], a:3, t:"W3.CSS"},
+  {q:"How many grid columns does W3.CSS support?", o:["8","10","12","16"], a:2, t:"W3.CSS"},
+  {q:"Which class makes a column take half width?", o:["w3-half","w3-col m6","Both a and b","w3-50"], a:2, t:"W3.CSS"},
+  {q:"Which class makes a column take full width?", o:["w3-full","w3-col m12","w3-whole","Both a and b"], a:3, t:"W3.CSS"},
+  {q:"Which class adds padding to container?", o:["w3-padding","w3-pad","w3-space","w3-margin"], a:0, t:"W3.CSS"},
+  {q:"Which class adds margin?", o:["w3-margin","w3-space","w3-gap","w3-padding"], a:0, t:"W3.CSS"},
+  {q:"Which class creates a border?", o:["w3-border","w3-line","w3-edge","w3-outline"], a:0, t:"W3.CSS"},
+  {q:"Which class creates a rounded border?", o:["w3-round","w3-rounded","w3-circle-border","w3-curve"], a:0, t:"W3.CSS"},
+  {q:"Which class sets font family to serif?", o:["w3-serif","w3-font-serif","w3-text-serif","w3-serif-font"], a:0, t:"W3.CSS"},
+  {q:"Which class sets font family to monospace?", o:["w3-monospace","w3-code","w3-mono","w3-font-mono"], a:1, t:"W3.CSS"},
+  {q:"Which class is used for tooltip?", o:["w3-tooltip","w3-tip","w3-hover-text","w3-info"], a:0, t:"W3.CSS"},
+  {q:"Which class is used for navigation bar?", o:["w3-navbar","w3-bar","w3-nav","w3-menu"], a:1, t:"W3.CSS"},
+  {q:"Which class is used for dropdown?", o:["w3-dropdown","w3-drop","w3-menu-drop","w3-submenu"], a:0, t:"W3.CSS"},
+  {q:"Which class makes element responsive?", o:["w3-responsive","w3-fluid","w3-auto","w3-mobile"], a:0, t:"W3.CSS"},
+  {q:"Which class is used for modal/popup?", o:["w3-modal","w3-popup","w3-dialog","w3-overlay"], a:0, t:"W3.CSS"},
+  {q:"Which class creates a sidebar?", o:["w3-sidebar","w3-side","w3-aside","w3-drawer"], a:0, t:"W3.CSS"},
+  {q:"Which class is used for accordion?", o:["w3-accordion","w3-collapse","w3-fold","w3-expand"], a:1, t:"W3.CSS"},
+  {q:"Which class is used for tabs?", o:["w3-tabs","w3-tab","w3-tablink","w3-nav-tabs"], a:2, t:"W3.CSS"},
+  {q:"Which class is used for progress bar?", o:["w3-progress","w3-progressbar","w3-bar-fill","w3-meter"], a:1, t:"W3.CSS"},
+  {q:"Which class is used for badge?", o:["w3-badge","w3-tag","w3-label","w3-indicator"], a:0, t:"W3.CSS"},
+  {q:"Which class adds opacity to an element?", o:["w3-opacity","w3-transparent","w3-fade","w3-dim"], a:0, t:"W3.CSS"},
+  {q:"Which class is used for grayscale effect?", o:["w3-grayscale","w3-grey","w3-bw","w3-mono"], a:0, t:"W3.CSS"},
+  {q:"Which class is used for sepia effect?", o:["w3-sepia","w3-brown","w3-old","w3-vintage"], a:0, t:"W3.CSS"},
+  {q:"Which class is used for button?", o:["w3-button","w3-btn","Both a and b","w3-click"], a:2, t:"W3.CSS"},
+  {q:"Which class creates a block button?", o:["w3-block","w3-full-btn","w3-wide","w3-large-btn"], a:0, t:"W3.CSS"},
+  {q:"Which class adds hover effect to button?", o:["w3-hover-blue","w3-hover-color","w3-hover-effect","w3-hoverable"], a:0, t:"W3.CSS"},
+  {q:"Which class is used for pagination?", o:["w3-pagination","w3-pager","w3-page","w3-nav-page"], a:0, t:"W3.CSS"},
+  {q:"Which class is used for slideshow?", o:["w3-slideshow","w3-slider","w3-carousel","w3-slide"], a:0, t:"W3.CSS"},
+  {q:"Which class is used for animation?", o:["w3-animate-top","w3-animate-opacity","w3-animate-zoom","All of the above"], a:3, t:"W3.CSS"},
+  {q:"Which class is used for code display?", o:["w3-code","w3-pre","w3-codespan","w3-blockcode"], a:0, t:"W3.CSS"},
+  {q:"W3.CSS is responsive by default?", o:["Yes","No","Only on mobile","Only on desktop"], a:0, t:"W3.CSS"},
+
+  // ===== JavaScript & AngularJS (Questions 66-90) =====
+  {q:"JavaScript is a ___-side scripting language.", o:["Server","Client","Both","None"], a:1, t:"JavaScript"},
+  {q:"Which tag is used to include JavaScript in HTML?", o:["&lt;javascript&gt;","&lt;js&gt;","&lt;script&gt;","&lt;code&gt;"], a:2, t:"JavaScript"},
+  {q:"Which keyword is used to declare a variable in JS?", o:["var","let","const","All of the above"], a:3, t:"JavaScript"},
+  {q:"Which operator is used for assignment?", o:["==","=","===","=>"], a:1, t:"JavaScript"},
+  {q:"Which operator checks equality with type?", o:["=","==","===","!="], a:2, t:"JavaScript"},
+  {q:"Which is a logical operator?", o:["&&","||","!","All of the above"], a:3, t:"JavaScript"},
+  {q:"Which is an arithmetic operator?", o:["+", "-", "*", "All of the above"], a:3, t:"JavaScript"},
+  {q:"Which statement is used for conditional execution?", o:["if","switch","Both a and b","for"], a:2, t:"JavaScript"},
+  {q:"Which loop is used for iterating over a known number of times?", o:["for","while","do-while","foreach"], a:0, t:"JavaScript"},
+  {q:"Which popup box displays a message?", o:["alert()","confirm()","prompt()","msg()"], a:0, t:"JavaScript"},
+  {q:"Which popup box asks user for confirmation?", o:["alert()","confirm()","prompt()","ask()"], a:1, t:"JavaScript"},
+  {q:"Which popup box takes input from user?", o:["alert()","confirm()","prompt()","input()"], a:2, t:"JavaScript"},
+  {q:"Which event occurs when user clicks an element?", o:["onmouseover","onclick","onchange","onload"], a:1, t:"JavaScript"},
+  {q:"Which event occurs when mouse moves over element?", o:["onclick","onmouseover","onmouseout","onhover"], a:1, t:"JavaScript"},
+  {q:"Which event occurs when form is submitted?", o:["onsubmit","onclick","onchange","onload"], a:0, t:"JavaScript"},
+  {q:"Which event occurs when page loads?", o:["onload","onstart","onready","onopen"], a:0, t:"JavaScript"},
+  {q:"Which method accesses an element by id?", o:["getElementById()","getElement()","findById()","queryId()"], a:0, t:"JavaScript"},
+  {q:"Which property changes inner HTML of an element?", o:["innerHTML","innerContent","html","content"], a:0, t:"JavaScript"},
+  {q:"Which method selects elements by class name?", o:["getElementsByClassName()","getByClass()","selectClass()","findClass()"], a:0, t:"JavaScript"},
+  {q:"Which function converts string to integer?", o:["parseInt()","toInteger()","int()","strToInt()"], a:0, t:"JavaScript"},
+  {q:"Which function converts to float?", o:["parseFloat()","toFloat()","float()","strToFloat()"], a:0, t:"JavaScript"},
+  {q:"Basic form validation in JS checks?", o:["Empty fields","Email format","Number range","All of the above"], a:3, t:"JavaScript"},
+  {q:"Which regex checks email format?", o:["/^[^@]+@[^@]+\\.[^@]+$/","/email/","/valid/","/@/"], a:0, t:"JavaScript"},
+  {q:"AngularJS extends HTML with?", o:["Attributes","Directives","Modules","All of the above"], a:3, t:"AngularJS"},
+  {q:"AngularJS expressions are written inside?", o:["{{ }}","[ ]","{ }","( )"], a:0, t:"AngularJS"},
+  {q:"Which directive initializes AngularJS app?", o:["ng-init","ng-app","ng-start","ng-begin"], a:1, t:"AngularJS"},
+  {q:"Which directive binds input value to model?", o:["ng-bind","ng-model","ng-value","ng-input"], a:1, t:"AngularJS"},
+  {q:"Which directive repeats HTML for each item?", o:["ng-repeat","ng-loop","ng-for","ng-each"], a:0, t:"AngularJS"},
+  {q:"Which directive shows/hides element based on condition?", o:["ng-show","ng-hide","ng-if","All of the above"], a:3, t:"AngularJS"},
+  {q:"Which directive defines a controller?", o:["ng-controller","ng-ctrl","ng-control","ng-app-ctrl"], a:0, t:"AngularJS"},
+  {q:"AngularJS module is defined using?", o:["angular.module()","angular.create()","module()","app()"], a:0, t:"AngularJS"},
+  {q:"Which directive binds text content?", o:["ng-bind","ng-text","ng-content","ng-html"], a:0, t:"AngularJS"},
+  {q:"AngularJS is maintained by?", o:["Microsoft","Google","Facebook","Oracle"], a:1, t:"AngularJS"},
+  {q:"Which directive handles click events?", o:["ng-click","ng-onclick","ng-press","ng-tap"], a:0, t:"AngularJS"},
+  {q:"Which directive creates two-way data binding?", o:["ng-model","ng-bind","ng-data","ng-two-way"], a:0, t:"AngularJS"},
+  {q:"AngularJS uses which architecture?", o:["MVC","MVVM","MVP","All of the above"], a:0, t:"AngularJS"},
+  {q:"Which filter formats a number?", o:["number","decimal","format","num"], a:0, t:"AngularJS"},
+  {q:"Which filter converts text to uppercase?", o:["uppercase","upper","caps","toUpper"], a:0, t:"AngularJS"},
+  {q:"Which filter converts text to lowercase?", o:["lowercase","lower","small","toLower"], a:0, t:"AngularJS"},
+  {q:"Which directive is used for form validation?", o:["ng-validate","ng-required","ng-check","ng-form"], a:1, t:"AngularJS"},
+  {q:"$scope in AngularJS refers to?", o:["Global variable","Object that binds controller and view","CSS scope","DOM element"], a:1, t:"AngularJS"},
+  {q:"Which directive is used for selecting options?", o:["ng-options","ng-select","ng-choose","ng-list"], a:0, t:"AngularJS"},
+  {q:"Which directive includes HTML template?", o:["ng-include","ng-template","ng-load","ng-html"], a:0, t:"AngularJS"},
+  {q:"AngularJS directives start with prefix?", o:["ng-","ag-","ajs-","angular-"], a:0, t:"AngularJS"},
+  {q:"Which service is used for HTTP requests in AngularJS?", o:["$http","$ajax","$fetch","$request"], a:0, t:"AngularJS"},
+
+  // ===== Photo Editor (Questions 91-100) =====
+  {q:"Which tool is used to select a rectangular area in photo editor?", o:["Lasso Tool","Marquee Tool","Magic Wand","Brush Tool"], a:1, t:"Photo Editor"},
+  {q:"Which tool selects irregular freehand area?", o:["Rectangular Marquee","Lasso Tool","Crop Tool","Move Tool"], a:1, t:"Photo Editor"},
+  {q:"Which tool selects area based on color similarity?", o:["Lasso Tool","Magic Wand","Brush Tool","Pen Tool"], a:1, t:"Photo Editor"},
+  {q:"Which tool is used to paint/draw on image?", o:["Brush Tool","Eraser Tool","Move Tool","Crop Tool"], a:0, t:"Photo Editor"},
+  {q:"Which tool removes parts of an image?", o:["Brush Tool","Eraser Tool","Clone Tool","Paint Tool"], a:1, t:"Photo Editor"},
+  {q:"Which tool is used to resize/rotate image?", o:["Move Tool","Transform Tool","Crop Tool","Selection Tool"], a:1, t:"Photo Editor"},
+  {q:"Which tool copies pixels from one area to another?", o:["Clone Stamp Tool","Brush Tool","Eraser","Fill Tool"], a:0, t:"Photo Editor"},
+  {q:"Which feature adjusts brightness and contrast?", o:["Color Adjustment","Image Adjustment","Transform","Filter"], a:1, t:"Photo Editor"},
+  {q:"Which tool fills an area with color?", o:["Paint Bucket","Brush","Gradient","Eyedropper"], a:0, t:"Photo Editor"},
+  {q:"Which tool samples color from an image?", o:["Eyedropper Tool","Color Picker","Brush Tool","Paint Bucket"], a:0, t:"Photo Editor"}
+];
+
+const topics = ["CSS", "W3.CSS", "JavaScript", "AngularJS", "Photo Editor"];
+const topicLabels = {
+  "CSS": "Introduction to CSS, Types, Selectors & Properties",
+  "W3.CSS": "W3.CSS Framework",
+  "JavaScript": "JavaScript",
+  "AngularJS": "AngularJS",
+  "Photo Editor": "Photo Editor"
+};
+
+const container = document.getElementById('questionsContainer');
+let currentTopic = "";
+
+questions.forEach((item, idx) => {
+  if (item.t !== currentTopic) {
+    currentTopic = item.t;
+    const section = document.createElement('div');
+    section.className = 'topic-section';
+    section.innerHTML = `<div class="topic-title">📖 ${topicLabels[item.t]} (Topic: ${item.t})</div>`;
+    container.appendChild(section);
+  }
+  const qDiv = document.createElement('div');
+  qDiv.className = 'question';
+  qDiv.id = `q${idx}`;
+  const optionsHTML = item.o.map((opt, i) => `
+    <label class="option" onclick="selectOption(${idx}, ${i}, this)">
+      <input type="radio" name="q${idx}" value="${i}" />
+      <span>${opt}</span>
+    </label>
+  `).join('');
+  qDiv.innerHTML = `
+    <div class="q-text"><span class="q-number">Q${idx+1}</span>${item.q}</div>
+    <div class="options">${optionsHTML}</div>
+  `;
+  container.lastElementChild.appendChild(qDiv);
+});
+
+function selectOption(qIdx, optIdx, el) {
+  const parent = el.closest('.question');
+  parent.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  parent.classList.add('answered');
+  updateProgress();
+}
+
+function updateProgress() {
+  let answered = 0;
+  questions.forEach((_, i) => {
+    if (document.querySelector(`input[name="q${i}"]:checked`)) answered++;
+  });
+  const pct = (answered / questions.length) * 100;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressText').textContent = `Answered: ${answered} / ${questions.length}`;
+}
+
+function submitQuiz() {
+  const name = document.getElementById('studentName').value.trim();
+  const mobile = document.getElementById('studentMobile').value.trim();
+  const err = document.getElementById('formError');
+  if (!name || !/^\d{10}$/.test(mobile)) {
+    err.style.display = 'block';
+    return;
+  }
+  err.style.display = 'none';
+
+  let correct = 0, wrong = 0, unanswered = 0;
+  const topicStats = {};
+  questions.forEach((item, i) => {
+    if (!topicStats[item.t]) topicStats[item.t] = {correct:0, total:0};
+    topicStats[item.t].total++;
+    const sel = document.querySelector(`input[name="q${i}"]:checked`);
+    if (!sel) { unanswered++; return; }
+    if (parseInt(sel.value) === item.a) {
+      correct++;
+      topicStats[item.t].correct++;
+    } else {
+      wrong++;
+    }
+  });
+
+  const total = questions.length;
+  const pct = ((correct/total)*100).toFixed(1);
+
+  document.getElementById('finalScore').textContent = `${correct}/${total}`;
+  document.getElementById('percentage').textContent = `${pct}%`;
+  document.getElementById('correctCount').textContent = correct;
+  document.getElementById('wrongCount').textContent = wrong;
+  document.getElementById('unansweredCount').textContent = unanswered;
+
+  let breakdown = '<strong>Topic-wise Breakdown:</strong><br>';
+  for (const t in topicStats) {
+    const s = topicStats[t];
+    breakdown += `• ${t}: ${s.correct}/${s.total}<br>`;
+  }
+  document.getElementById('topicBreakdown').innerHTML = breakdown;
+
+  window._reportData = { name, mobile, correct, wrong, unanswered, total, pct, topicStats };
+  document.getElementById('resultModal').classList.add('active');
+}
+
+function sendWhatsApp() {
+  const d = window._reportData;
+  const targetNumber = "917978758965"; // WhatsApp number with country code
+  let msg = `*📊 O Level IT - MCQ Assessment Report*%0A%0A`;
+  msg += `*Student Name:* ${d.name}%0A`;
+  msg += `*Student Mobile:* ${d.mobile}%0A`;
+  msg += `*Date:* ${new Date().toLocaleString()}%0A%0A`;
+  msg += `*📈 Overall Score:* ${d.correct}/${d.total} (${d.pct}%)%0A`;
+  msg += `✅ Correct: ${d.correct}%0A`;
+  msg += `❌ Wrong: ${d.wrong}%0A`;
+  msg += `⚪ Unanswered: ${d.unanswered}%0A%0A`;
+  msg += `*📚 Topic-wise Performance:*%0A`;
+  for (const t in d.topicStats) {
+    const s = d.topicStats[t];
+    msg += `• ${t}: ${s.correct}/${s.total}%0A`;
+  }
+  msg += `%0A_Generated from MCQ Assessment Portal_`;
+
+  const url = `https://wa.me/${targetNumber}?text=${msg}`;
+  window.open(url, '_blank');
+}
+
+function closeModal() {
+  document.getElementById('resultModal').classList.remove('active');
+}
+</script>
+</body>
+</html>
